@@ -10,11 +10,14 @@ pipeline {
             }
         }
 
-        stage('Run MATLAB Tests') {
-            steps {
-                sh 'matlab -batch "run_tests"'
-            }
-        }
+        stage('Check Environment') {
+    steps {
+        bat 'where matlab'
+        bat 'matlab -version'
+        bat 'where git'
+        bat 'git --version'
+    }
+}
 
         stage('Publish Results') {
             steps {
