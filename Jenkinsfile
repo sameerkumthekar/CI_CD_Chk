@@ -1,25 +1,15 @@
 pipeline {
-
     agent any
 
     stages {
 
-        stage('Checkout') {
+        stage('Run MATLAB Tests') {
             steps {
-                checkout scm
+                bat '"C:\\Program Files\\MATLAB\\R2026a\\bin\\matlab.exe" -batch "run_tests"'
             }
         }
 
-        stage('Check Environment') {
-    steps {
-        bat 'where matlab'
-        bat 'matlab -version'
-        bat 'where git'
-        bat 'git --version'
-    }
-}
-
-        stage('Publish Results') {
+       stage('Publish Results') {
             steps {
                 junit 'test-results.xml'
             }
